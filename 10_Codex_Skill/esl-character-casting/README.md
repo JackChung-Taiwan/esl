@@ -1,0 +1,1 @@
+在本機執行 scripts/cast.py 後接角色編號，以標準輸出傳回 JSON。
