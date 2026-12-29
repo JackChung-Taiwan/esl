@@ -58,3 +58,11 @@
 __pycache__/
 .venv/
 
+
+!/casting_voice.py
+!/web/
+/web/*
+!/web/index.html
+ESL_Casting_Master.*
+generation.local.json
+teachers.bin

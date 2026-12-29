@@ -18,6 +18,33 @@ def background(action):
 def do(d):
  global job,V
  a=d['a'];s=state();k=d.get('k','B01');c=s['chars'].get(k,{});i=d.get('i',0);v=d.get('v');C=s['chars']
+ if a=='master':
+  with connect() as conn:
+   last=conn.execute('select max(n) from states').fetchone()[0]
+  if last!=d.get('revision'):raise ValueError('選角已變動，請重整')
+  rows=d['rows'];backup=d.get('backup')
+  fields='abc voice_id backup_voice_id backup2 pins locked casting_status autoInfo updated_at'.split()
+  current={i:{f:r.get(f) for f in fields} for i,r in C.items()}
+  prev=s.get('autoSnapshot')
+  undo=bool(prev and backup is None and current==prev['after'] and rows==prev['before'])
+  if set(rows)!=set(C):raise ValueError('角色庫不符')
+  if not undo and backup!=prev and backup!={'before':current,'after':rows}:raise ValueError('快照不符')
+  taken=set()
+  for i,r in rows.items():
+   old=current[i]
+   if set(r)!=set(fields) or len(r['abc'])!=3:raise ValueError('配對格式錯誤')
+   if not undo and (old['locked'] or old['pins'] or old['voice_id'] and not old['autoInfo']) and old!=r:raise ValueError('請先解鎖或取消人工確認')
+   if old!=r and not undo:
+    for vid in r['abc']+[r['voice_id'],r['backup_voice_id'],r['backup2']]:
+     if not vid:continue
+     f=V.get(vid,{});ages=f.get('ages',[])
+     if not ages or vid in s['exclude'] or f.get('sex')!=('男聲' if i[0] in 'BM' else '女聲') or not (max(ages)<18 if i[0] in 'BG' else min(ages)>=18):raise ValueError('年齡或性別不符')
+   vid=r['voice_id']
+   if vid and vid in taken and not undo:raise ValueError('正式聲音不可重複')
+   taken.add(vid);C[i].update(r)
+  s['autoSnapshot']=backup
+  save(s,'master');export(s,V);return {}
+
  if a=='stop':threading.Thread(target=server.shutdown).start();return {}
  if a=='status':
   try:g=sp.check_output(['nvidia-smi','--query-gpu=utilization.gpu,memory.used','--format=csv,noheader,nounits'],timeout=2).decode()
@@ -70,13 +97,13 @@ def do(d):
    assert i not in c['pins'] and v not in c['abc'] and v,'已鎖定或候選重複';c['abc'][i]=v
   elif a in ['new','rank']:
    recommend(s,V,[(k,j) for j in range(3) if j not in c['pins'] and i in (-1,j)],c['abc'][:] if a=='new' else [])
-  elif a=='reserve':c['backup_voice_id']=v
-  elif a=='cancel':c.update(voice_id=None,casting_status='pending' if k[0] in 'BG' else 'missing')
+  elif a=='reserve':c.update(backup_voice_id=v,autoInfo=None,backup2=None)
+  elif a=='cancel':c.update(autoInfo=None,backup2=None,backup_voice_id=None,voice_id=None,casting_status='pending' if k[0] in 'BG' else 'missing')
   elif a=='confirm':
    assert v and v in c['abc']
    for key,r in C.items():
-    if key!=k and r['voice_id']==v and not s['share']:raise ValueError('此聲音已由'+key+'使用，是否改用其他聲音？')
-   c.update(voice_id=v,casting_status='confirmed')
+    if key!=k and r['voice_id']==v and (not s['share'] or r['locked']):raise ValueError('此聲音已由'+key+'使用，是否改用其他聲音？')
+   c.update(autoInfo=None,voice_id=v,casting_status='confirmed')
    if not s['share']:
     recommend(s,V,[(key,r['abc'].index(v)) for key,r in C.items() if key!=k and v in r['abc'] and not r['locked'] and r['abc'].index(v) not in r['pins']])
   else:raise ValueError('unknown')
