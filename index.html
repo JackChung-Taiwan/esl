@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f6fb;color:#152e50;font:15px/1.55 'Segoe UI','Microsoft JhengHei',sans-serif}nav{position:fixed;width:206px;inset:0 auto 0 0;background:#102b4a;padding:26px 14px;color:white;overflow:auto}nav strong{display:block;font-size:21px;letter-spacing:-.5px;margin:0 10px 28px}nav small{color:#80e8d4;letter-spacing:2px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d8e4ef;padding:7px 11px;border-radius:10px;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#2499ec;color:#1470c0}nav button{display:block;background:none;width:100%;text-align:left;border:none;color:#c7dbef;padding:11px 13px;margin:3px 0}nav button:hover,nav .on{color:white;background:#235585}main{margin-left:206px;padding:22px 3%;max-width:1720px}header,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}h1,h2,h3,p{margin:4px 0 10px}h1{font-size:26px}small,.muted{color:#58718c}small{font-size:13px}.primary,.primary:hover{background:#1269ce;color:white;border:none}.mint{background:#79ebcd;color:#10334c;border:none}.hot{background:#ffe59b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin:15px 0}.box,article{background:white;padding:16px;border-radius:18px;box-shadow:0 4px 14px #214c7a0b;border:1px solid #e1ebf4;min-width:0}article{border-left:5px solid var(--tone);margin:10px 0;overflow-wrap:anywhere}article.playing{box-shadow:0 0 0 2px var(--tone)}.face{width:100%;height:198px;object-fit:contain;background:linear-gradient(150deg,#e1f1ff,#d3f8ec);border-radius:14px}.portrait{height:clamp(355px,47vh,550px)}.columns{display:grid;grid-template-columns:38% minmax(0,1fr);gap:20px;align-items:start}.metric{font-size:27px;font-weight:700}.badge{background:#e2f4ff;border-radius:20px;font-weight:600;padding:4px 10px;font-size:13px}.line{justify-content:space-between}canvas{height:38px;width:100%;cursor:pointer}progress{accent-color:#18ae94;width:100%}details{margin-top:7px}summary{cursor:pointer}#now{color:#1466a7;font-weight:700}input[type=range]{width:78px;accent-color:#1486df}#toast{position:fixed;bottom:14px;right:16px;background:#132f51;color:white;border-radius:12px;padding:10px 16px;z-index:5}#toast:empty{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.5}a{color:#1269ce}.quick{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.quick button{font-size:13px;padding:5px 9px}
 @media(max-width:900px){nav{position:static;width:100%;display:flex;overflow:auto;padding:5px}nav strong{display:none}nav button{white-space:nowrap}main{margin:0;padding:12px}.columns{grid-template-columns:1fr}.portrait{height:275px}.grid{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}}
-.intro{background:linear-gradient(115deg,#102b4a,#105e80);color:white;padding:26px}.intro small{color:#80e8d4}.intro button{color:#123353;margin-right:8px}input,section,article,main,.columns>*{min-width:0;max-width:100%}b,pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap}nav button{flex:none} @media(max-width:900px){nav button{width:auto}header{flex-wrap:wrap}h1{font-size:24px}.intro h2{font-size:20px}.intro{padding:16px}.row{flex-wrap:wrap}input{font-size:16px}}.pairGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin-top:14px}.autoPanel{margin:16px 0;min-width:0;overflow-wrap:anywhere}.autoPanel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.autoPanel article{padding:14px;border:1px solid #8899aa44;border-radius:14px;min-width:0}.autoPanel button{min-height:40px;white-space:normal}.autoPanel input[type=checkbox]{width:18px;height:18px;vertical-align:middle}</style>
+.intro{background:linear-gradient(115deg,#102b4a,#105e80);color:white;padding:26px}.intro small{color:#80e8d4}.intro button{color:#123353;margin-right:8px}input,section,article,main,.columns>*{min-width:0;max-width:100%}b,pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap}nav button{flex:none} @media(max-width:900px){nav button{width:auto}header{flex-wrap:wrap}h1{font-size:24px}.intro h2{font-size:20px}.intro{padding:16px}.row{flex-wrap:wrap}input{font-size:16px}}.pairGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin-top:14px}.autoPanel{margin:16px 0;min-width:0;overflow-wrap:anywhere}.autoPanel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.autoPanel article{padding:14px;border:1px solid #8899aa44;border-radius:14px;min-width:0}.autoPanel button{min-height:40px;white-space:normal}.autoPanel input[type=checkbox]{width:18px;height:18px;vertical-align:middle}.vtwo .row{display:flex;flex-wrap:wrap;gap:10px}.vtwo b,.fixedCard small{color:#80e8d7}.fixedCard{margin:10px 0;overflow-wrap:anywhere}.fixedCard button{font-size:13px;padding:6px}.vtwo input{max-width:100%}@media(max-width:620px){.grid,.columns{grid-template-columns:minmax(0,1fr)!important}main,.box{min-width:0;overflow-wrap:anywhere}.row{flex-wrap:wrap}header{flex-wrap:wrap}main{max-width:100vw}}</style>
 <nav></nav><main></main><div id=toast></div><script>
 const $=s=>document.querySelector(s),E=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 let k='B01',S,V,C,c,page=0,sel='',blind=false,order=[0,1,2],timer,a=new Audio(),current='',mode='preview',rate=1,seq=0,vol=.78,st,toast,filter='',rolefilter=''
@@ -33,6 +33,93 @@ function step(i){let l=Object.keys(C);go(1,l[(l.indexOf(k)+i+l.length)%l.length]
 async function confirmVoice(next){if(!sel)return msg('請先選定候選');await change('confirm',{v:sel});if(next)step(1)}
 function status(x){return x.locked?'已鎖定':x.voice_id?'已確認':x.casting_status=='missing'?'待補聲音':x.backup_voice_id?'試聽中':'未選擇'}
 // AUTO_BEGIN
+
+const localFixed=false
+let bundle=null
+function roster(){return localFixed?S.fixed:bundle?.rows}
+function updateFixed(rows,plans,lock=true,initial=false){
+ let used=new Set(Object.values(rows).map(x=>x.voice_id).filter(Boolean))
+ for(const [id,x] of Object.entries(plans||{})){
+  const r=rows[id]
+  if(!r||r.voice_id||used.has(x.id)||!x.id||(!initial&&!V[x.id]))continue
+  if(initial&&r.updated_at&&!r.locked)continue
+  const [b,c]=x.backup||[]
+  Object.assign(r,{voice_id:x.id,backup_voice_id:b||null,backup2:c||null,abc:[x.id,b||null,c||null],pins:[],autoInfo:null,locked:lock,casting_status:'confirmed',updated_at:x.updated||new Date().toISOString()})
+  used.add(x.id)
+ }
+}
+function validFixed(id){return C[id].locked&&C[id].voice_id===roster()?.[id]?.id&&!!V[C[id].voice_id]}
+function highlight(id){
+ let v=C[id].voice_id,p=roster()?.[id]
+ if(!p)return ''
+ let ok=validFixed(id)
+ return '<div class="fixedCard"><small>'+E(p.style)+' · en-US<br>正式 '+E(v?(v===p.id?p.speaker:v):'待補聲音')+' · '+(ok?'已鎖定可生成':'待人工確認')+'</small><div class=row>'+(ok&&V[v].teacher?['生活','教學','景點'].map((l,i)=>btn('▷ '+l,"playFixed('"+id+"',"+i+")")).join(''):'')+'</div></div>'
+}
+function fixedPanel(){
+ if(!roster())return ''
+ if(page===1)return '<section class=box>'+highlight(k)+'</section>'
+ if(page!==0)return ''
+ let ids=Object.keys(C),count=f=>ids.filter(f).length,n=count(validFixed)
+ let b=(l,t)=>btn(l,"fixedTask('"+t+"')")
+ return '<section class="box vtwo"><small>VOICE LIBRARY　 /　 V2.0</small><h2>固定聲音庫　'+Math.round(n*100/Math.max(1,ids.length))+'%</h2><div class=row>'+['BG','F','M'].map((p,i)=>{let g=ids.filter(x=>p.includes(x[0]));return '<b>'+['兒童','女外師','男外師'][i]+'　'+g.filter(x=>V[C[x].voice_id]).length+'/'+g.length+'</b>'}).join('')+'</div><p>角色 '+ids.length+'　已鎖定 '+count(i=>C[i].locked)+'　可於本機生成 '+n+'　口音待人工確認 '+count(i=>!C[i].accent_verified)+'　異常 <span id=badCount>'+count(i=>C[i].locked&&!V[C[i].voice_id])+'</span></p><div class=row>'+b('AI 自動配對未完成角色','fill')+b('自動配對並鎖定','lock')+b('檢查所有聲音','check')+b('修復異常配對','repair')+b('試聽全部外師','listen')+b('匯出永久角色聲音庫','export')+b('匯入角色聲音庫','import')+b('還原上一次配對','undo')+'</div><input type=file hidden id=impv2 accept=".enc,.json" onchange="importFixed(this.files[0]).catch(e=>msg(e.message))"><p id=fstatus role=status></p>'+(localFixed?'<div class=row><select id=fc>'+ids.map(i=>'<option value="'+i+'">'+i+' '+E(C[i].character_name)+'</option>').join('')+'</select><input id=phrase placeholder="輸入自訂英文台詞" maxlength=220>'+b('生成並試聽','tts')+'</div>':'<small>離線試聽模式 · 本機生成服務尚未連線，請在本機版製作新台詞。</small>')+'<div id=listFixed></div></section>'
+}
+function srcFixed(v,i){return localFixed?'/take'+i+'/'+v:bundle.media[v][i]}
+function playFixed(id,i){stop();a.src=srcFixed(C[id].voice_id,i);a.volume=vol;a.loop=false;a.onended=stop;a.play().catch(()=>msg('播放失敗'))}
+async function commitFixed(rows){
+ let before=autoCast.snap()
+ if(JSON.stringify(before)===JSON.stringify(rows))return msg('已保留現有配對，沒有需要變更的項目')
+ await autoCast.persist(rows,{before,after:rows})
+}
+async function importFixed(f){
+ if(!f||f.size>3000000)return
+ let obj
+ if(f.name.endsWith('.enc')){
+  let u=new Uint8Array(await f.arrayBuffer())
+  obj=localFixed?await req({a:'unseal',data:await new Promise(ok=>{let r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(f)})}):await decrypt(teacherKey,u)
+ }else obj=JSON.parse(await f.text())
+ const rows=autoCast.snap(),seen=new Set(),plan={}
+ for(let [id,r] of Object.entries(obj.characters)){
+  let def=roster()[id],v=r.id
+  if(!def||!r.locked||!v||seen.has(v)||![def.id,def.speaker].includes(v))throw Error('主檔不符或缺少正式模型')
+  seen.add(v);plan[id]=def
+ }
+ if(seen.size!==Object.keys(rows).length)throw Error('角色未齊全')
+ updateFixed(rows,plan);await commitFixed(rows)
+}
+async function fixedTask(op){
+ let status=$('#fstatus')
+ try{
+ if(op==='undo')return autoCast.run('undo')
+ if(op==='import')return $('#impv2').click()
+ if(op==='export'){
+  if(localFixed){location.href='/export/v2';return}
+  let characters=Object.fromEntries(Object.entries(C).map(([id,r])=>[id,{id:r.voice_id,locked:r.locked,backup:[r.backup_voice_id,r.backup2],speaker:validFixed(id)?roster()[id].speaker:null}]))
+  let iv=crypto.getRandomValues(new Uint8Array(12)),b=await crypto.subtle.encrypt({name:'AES-GCM',iv},teacherKey,enc.encode(JSON.stringify({version:'2.0',characters})))
+  let link=document.createElement('a');link.download='ESL_Casting_Backup_V2.enc';link.href=URL.createObjectURL(new Blob([iv,b]));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);return
+ }
+ if(op==='listen'){
+  $('#listFixed').innerHTML='<h3>外師三種情境試聽</h3><div class=grid>'+Object.keys(C).filter(id=>'FM'.includes(id[0])).map(id=>'<div class=box><img class=face src="'+(localFixed?'/photo/'+id:C[id].pic)+'"><b>'+id+' '+E(C[id].character_name)+'</b>'+highlight(id)+'</div>').join('')+'</div>';return
+ }
+ if(op==='tts'){
+  status.textContent='本機生成中…';let res=await req({a:'synth',k:$('#fc').value,txt:$('#phrase').value});stop();a.src=res.url;a.loop=false;await a.play();status.textContent='已產生試聽';return
+ }
+ if(op==='check'){
+  let ctx=new AudioContext(),errors=[],n=0
+  for(let [v,x] of Object.entries(V))for(let url of x.teacher?[0,1,2].map(i=>srcFixed(v,i)):[localFixed?'/preview/'+v:x.src]){
+   try{let clip=await ctx.decodeAudioData(url.startsWith('data:')?Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0)).buffer:await (await fetch(url)).arrayBuffer());if(!clip.duration)throw Error()}catch{errors.push(v)}
+   status.textContent='已檢查 '+(++n)+' 段'
+  }
+  await ctx.close();$('#badCount').textContent=errors.length;status.textContent+='，解碼失敗 '+errors.length+' '+errors.join(' ');return
+ }
+ let rows=autoCast.snap()
+ for(let [id,r] of Object.entries(rows)){
+  if(op==='repair'&&r.locked&&!V[r.voice_id])r.voice_id=null
+  if(op==='lock'&&r.voice_id===roster()[id]?.id&&V[r.voice_id])r.locked=true
+ }
+ updateFixed(rows,roster(),op!=='fill');await commitFixed(rows)
+ }catch(e){msg(e.message)}
+}
+
 
 const autoCast=(()=>{
 const desktop=false, version='2.0', features=new Map()
@@ -227,21 +314,21 @@ async function restoreMaster(file){
  valid(new Set(all).size===all.length,'正式聲音重複，未寫入')
  if(confirm('匯入配對並保留當前鎖定和人工確認的角色？'))await persist(rows,S.autoSnapshot)
 }
-return {run,render,direct:x=>instant=x}
+return {snap,persist,run,render,direct:x=>instant=x}
 })()
 
 
 // AUTO_END
 function gallery(){let l=Object.keys(C),b=l.filter(x=>'BG'.includes(x[0])),f=l.length-b.length,count=xs=>xs.filter(x=>C[x].voice_id).length,n=count(l),m=count(b)
 return (page==0?'<div class=grid>'+Object.entries({'角色總數':l.length,'本機錄音':Object.keys(V).length,'已確認':n,'尚未配對':l.length-n,'外師待配':f-n+m,'完成率':Math.round(n/(l.length||1)*100)+'%'}).map(([x,y])=>'<div class=box>'+x+'<div class=metric>'+y+'</div></div>').join('')+'</div><div class=box>兒童選角 '+m+'/'+b.length+'<progress value='+m+' max='+b.length+'></progress>外師選角 '+(n-m)+'/'+f+'<progress value='+(n-m)+' max='+f+'></progress></div>':'')+
-'<p>顯示　<select onchange="rolefilter=this.value;draw()">'+opts(['全部','未選擇','試聽中','已確認','已鎖定','待補聲音'],rolefilter)+'</select></p><div class=grid>'+l.filter(x=>(page==0?true:page==8?C[x].voice_id:x.startsWith('BGFM'[page-2]))&&(!rolefilter||rolefilter=='全部'||status(C[x])==rolefilter)).map(x=>'<div class=box><img class=face src="'+C[x].pic+'"><b>'+x+' '+E(C[x].character_name)+'</b><p>'+status(C[x])+' '+E(V[C[x].voice_id]?.name)+'</p>'+btn('進入選角',"go(1,'"+x+"')")+(C[x].voice_id||C[x].abc[0]?btn('▶',"play('"+(C[x].voice_id||C[x].abc[0])+"')"):'')+'</div>').join('')+'</div>'}
+'<p>顯示　<select onchange="rolefilter=this.value;draw()">'+opts(['全部','未選擇','試聽中','已確認','已鎖定','待補聲音'],rolefilter)+'</select></p><div class=grid>'+l.filter(x=>(page==0?true:page==8?C[x].voice_id:x.startsWith('BGFM'[page-2]))&&(!rolefilter||rolefilter=='全部'||status(C[x])==rolefilter)).map(x=>'<div class=box><img class=face src="'+C[x].pic+'"><b>'+x+' '+E(C[x].character_name)+'</b><p>'+status(C[x])+' '+E(V[C[x].voice_id]?.name)+'</p>'+highlight(x)+btn('進入選角',"go(1,'"+x+"')")+(C[x].voice_id||C[x].abc[0]?btn('▶',"play('"+(C[x].voice_id||C[x].abc[0])+"')"):'')+'</div>').join('')+'</div>'}
 function edit(){change('edit',{character_name:$('#name').value,age_setting:$('#age').value,notes:$('#notes').value,personality:[$('#pers').value]})}
-function cast(){return '<div class=columns><section class=box><div class="row line">'+btn('←','step(-1)')+'<b>'+k+' · '+E(c.character_name)+'</b>'+btn('→','step(1)')+'</div><img class="face portrait" src="'+c.pic+'"><div class=row><span class=badge>'+status(c)+'</span>美式英語 · 口音待確認</div><p>'+E(c.personality)+'　'+E(c.age_setting)+' 歲設定</p><details><summary>編輯角色設定及備註</summary><input id=name value="'+E(c.character_name)+'"><input id=age value="'+E(c.age_setting)+'"><select id=pers>'+opts('活潑開朗 甜美可愛 陽光自信 害羞溫柔 聰明好奇 調皮幽默 沉穩自然 熱情外向 自然中性'.split(' '),c.personality[0])+'</select><textarea id=notes>'+E(c.notes)+'</textarea>'+btn('儲存設定','edit()')+'</details><p>正式 '+E(V[c.voice_id]?.name||'—')+'　備用 '+E(V[c.backup_voice_id]?.name||'—')+'</p>'+btn('確認配對並前往下一位','confirmVoice(true)','mint')+'<div class=quick>'+btn('取消配對',"change('cancel')")+btn(c.locked?'解鎖':'鎖定角色',"change('lock')")+btn('復原',"change('undo')")+'</div></section><section><div class=row>'+btn('▶ 一鍵試聽 ABC','chain()','primary')+['012','01','02','12'].map(x=>btn(['ABC','AB','AC','BC'][['012','01','02','12'].indexOf(x)]+' ↻',"chain('"+x+"',true)")).join('')+btn(blind?'揭曉':'盲聽','randomize()')+btn('停止','stop()')+'</div><p id=now>原始試聽版本，台詞可能不同</p><small>僅供選角，未授權合成或商用</small>'+order.map(i=>card(c.abc[i],i)).join('')+btn('換一組推薦',"change('new',{i:-1})")+btn('重新推薦',"change('rank',{i:-1})")+btn('只聽收藏',"chain('fav')")+'</section></div>'}
+function cast(){return '<div class=columns><section class=box><div class="row line">'+btn('←','step(-1)')+'<b>'+k+' · '+E(c.character_name)+'</b>'+btn('→','step(1)')+'</div><img class="face portrait" src="'+c.pic+'"><div class=row><span class=badge>'+status(c)+'</span>美式英語 · 口音待確認</div><p>'+E(c.personality)+'　'+E(c.age_setting)+' 歲設定</p><details><summary>編輯角色設定及備註</summary><input id=name value="'+E(c.character_name)+'"><input id=age value="'+E(c.age_setting)+'"><select id=pers>'+opts('活潑開朗 甜美可愛 陽光自信 害羞溫柔 聰明好奇 調皮幽默 沉穩自然 熱情外向 自然中性'.split(' '),c.personality[0])+'</select><textarea id=notes>'+E(c.notes)+'</textarea>'+btn('儲存設定','edit()')+'</details><p>正式 '+E(V[c.voice_id]?.name||'—')+'　備用 '+E(V[c.backup_voice_id]?.name||'—')+'</p>'+btn('確認配對並前往下一位','confirmVoice(true)','mint')+'<div class=quick>'+btn('取消配對',"change('cancel')")+btn(c.locked?'解鎖':'鎖定角色',"change('lock')")+btn('復原',"change('undo')")+'</div></section><section><div class=row>'+btn('▶ 一鍵試聽 ABC','chain()','primary')+['012','01','02','12'].map(x=>btn(['ABC','AB','AC','BC'][['012','01','02','12'].indexOf(x)]+' ↻',"chain('"+x+"',true)")).join('')+btn(blind?'揭曉':'盲聽','randomize()')+btn('停止','stop()')+'</div><p id=now>原始試聽版本，台詞可能不同</p><small>網頁僅供試聽，合成權限請依本機授權主檔確認</small>'+order.map(i=>card(c.abc[i],i)).join('')+btn('換一組推薦',"change('new',{i:-1})")+btn('重新推薦',"change('rank',{i:-1})")+btn('只聽收藏',"chain('fav')")+'</section></div>'}
 function randomize(){stop();blind=!blind;if(blind)order.sort(()=>Math.random()-.5);else order=[0,1,2];draw();if(blind)chain()}
 function list(){let q=$('#search').value.toLowerCase().split(' ');$('#results').innerHTML=Object.values(V).filter(v=>{let used=Object.values(C).some(x=>x.voice_id==v.id),fav=S.fav.includes(v.id);return (page!=7||fav)&&q.every(x=>[v.name,v.id,v.age,v.style,v.sex,v.license,S.tags[v.id],used?'已使用':'未使用',fav?'已收藏':'',S.exclude.includes(v.id)?'已排除':'',v.reason?'待核對':'教學候選',v.wpm>185?'快速':'一般',Math.min(...v.ages)>=13?'青少年':'兒童'].join(' ').toLowerCase().includes(x))}).map(v=>card(v.id)).join('');paint()}
 function library(){if(teacherKey)return '<section class=box><input id=search style="width:100%" placeholder=搜尋聲音、年齡或標籤 oninput="list()"></section><div class=grid id=results style="grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr))"></div>';return '<section class=box ondragover="event.preventDefault()" ondrop="event.preventDefault();upload(event.dataTransfer.files)"><b>加入錄音 · 每檔 20 MB 內</b> <select id=us>'+opts(['未確認','男聲','女聲'])+'</select> <input size=8 id=ua placeholder=年齡設定> <input type=file multiple accept=".mp3,.flac,.m4a,.wav" onchange="upload(this.files)"><p><input style="width:100%" id=search placeholder="搜尋名稱、年齡、男聲、女聲、青少年、教學候選、快速、一般、已使用、未使用、已排除、已收藏、未確認" oninput="list()"></p></section><div class=grid style="grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr))" id=results></div>'}
 function draw(){menu[9]=teacherKey?'教師素材庫':'匯入角色';menu[10]=teacherKey?'匯出配對':'匯出與備份';clearInterval(st);$('nav').innerHTML='<strong><small>ESL AI　◈　WEB</small><br>Casting Studio</strong>'+menu.map((x,i)=>btn(('0'+(i+1)).slice(-2)+'　'+x,'go('+i+')',i==page?'on':'')).join('')
-$('main').innerHTML='<header><div><small>美語AI角色配音選角系統</small><h1>'+(page?menu[page]:'ESL AI Casting Studio')+'</h1></div><div class=row><select onchange="rate=a.playbackRate=+this.value">'+opts([.8,.9,1,1.1,1.2],rate)+'</select>'+(teacherKey?btn('鎖定','location.reload()'):'')+'<span class=badge>● 瀏覽器版</span></div></header>'+(page===0?autoCast.render():'')+(page===0?welcome():'')+(page==1?cast():page==6||page==7?library():page>=9?misc():gallery())
+$('main').innerHTML='<header><div><small>美語AI角色配音選角系統</small><h1>'+(page?menu[page]:'ESL AI Casting Studio')+'</h1></div><div class=row><select onchange="rate=a.playbackRate=+this.value">'+opts([.8,.9,1,1.1,1.2],rate)+'</select>'+(teacherKey?btn('鎖定','location.reload()'):'')+'<span class=badge>● 瀏覽器版</span></div></header>'+fixedPanel()+(page===0?autoCast.render():'')+(page===0?welcome():'')+(page==1?cast():page==6||page==7?library():page>=9?misc():gallery())
 if($('#results'))list();if($('#stats')){stats();st=setInterval(stats,2500)}paint()}
 document.onkeydown=e=>{if(page!=1||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;let x=e.key.toLowerCase();if(!['1','2','3','a','b','c',' ','r','l','arrowleft','arrowright','enter','escape','s','z'].includes(x))return;e.preventDefault()
 if(e.ctrlKey){if(x=='s')confirmVoice(false);if(x=='z')change('undo');return}
@@ -310,7 +397,7 @@ async function change(op,d={}){
  else if(op==='fav'||op==='exclude')flip(x[op],v)
  else if(op==='tag')x.tags[v]=d.tag
  else if(op==='settings')x.share=d.share
- else if(op==='lock')r.locked=!r.locked
+ else if(op==='lock'){check(r.locked||!!x.V[r.voice_id],'請先確認正式聲音');r.locked=!r.locked}
  else{
  check(!r.locked,'請先解鎖角色')
  if(op==='pin')flip(r.pins,i)
@@ -403,8 +490,13 @@ async function unlock(){
  phase=2
  check(Object.keys(pack.chars).length===45&&Object.keys(pack.V).length===138)
  if(!field.isConnected||writing)return
+ try{
+ const resp=await fetch('fixed.bin',{cache:'no-store'});if(!resp.ok)throw Error()
+ bundle=await decrypt(key,new Uint8Array(await resp.arrayBuffer()))
+ for(const [id,v] of Object.entries(bundle.voices))pack.V[id]={...v,src:bundle.media[id][0]}
+ }catch{bundle=null;msg('固定聲音包未載入，保留原有資料')}
  field.value='';stop();prev=null;teacherKey=key;assets=pack;record='teacher-1'
- await refresh();go(0,'B01')
+ await refresh();if(bundle&&!((await read()).box)){await save(S);await refresh()}go(0,'B01')
  }catch(err){
  teacherKey=null;assets=null;record='studio'
  note.textContent=['無法下載素材，請檢查網路後重試','通行碼不正確，請重新輸入','無法讀取本機教師紀錄，請使用其他瀏覽器重試'][phase]
@@ -419,8 +511,9 @@ async function loadStudio(){
  const meta=await decrypt(teacherKey,stored.box)
  for(const [id,item] of Object.entries(meta.chars))Object.assign(data.chars[id],item)
  for(const key of ['fav','tags','exclude','share'])data[key]=meta[key]
- data.autoSnapshot=meta.autoSnapshot;data.rev=stored.rev
+ data.autoSnapshot=meta.autoSnapshot;data.rev=stored.rev;data.fixedV2=meta.fixedV2
  }else for(const id in data.chars)for(let i=0;i<3;i++)fill(data,id,i)
+ if(bundle&&!data.fixedV2){updateFixed(data.chars,bundle.rows,true,true);data.fixedV2=true}
  return data
 }
 async function save(x){
@@ -435,7 +528,7 @@ async function save(x){
  return persist(payload)
 }
 function welcome(){
- if(teacherKey)return '<section class="box intro"><small>TEACHER LIBRARY　 /　 教師素材庫</small><h2>45 位角色，138 段試聽。</h2><p>選擇角色開始試聽。配對與收藏只保存在本機，請勿轉傳錄音或用於聲音複製。</p>'+btn('開始選角','go(1)','mint')+btn('鎖定並離開','location.reload()')+'</section>'
+ if(teacherKey)return '<section class="box intro"><small>TEACHER LIBRARY　 /　 教師素材庫</small><h2>45 位角色 · 138 段原始試聽 + 75 段外師情境</h2><p>選擇角色開始試聽。配對與收藏只保存在本機，請勿轉傳錄音或用於聲音複製。</p>'+btn('開始選角','go(1)','mint')+btn('鎖定並離開','location.reload()')+'</section>'
  return '<section class="box intro"><small>TEACHER LIBRARY　 /　 教師專用</small><h2>開啟共用素材庫</h2><p>45 位角色 · 138 段試聽　｜　與個人資料分開保存</p><input type=password style="color:#102b4a" autocomplete=off id=pass aria-label="教師通行碼" placeholder="教師通行碼" onkeydown="if(event.key===&quot;Enter&quot;)unlock()"> <button class=mint id=enter onclick="unlock()">解鎖素材庫</button><p id=note role=status></p></section>'+intro()
 }
 window.addEventListener('pagehide',()=>{if(teacherKey){a.pause();document.body.replaceChildren()}})
