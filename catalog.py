@@ -24,7 +24,8 @@ def pool():
   seen.add(v['sha']);wpm=round(60*len(words.split())/max(.1,v['seconds']*(1-v['pause'])))
   v.update(reason=why,lang=lang,wpm=wpm,words=words,ages=age,duplicate=why=='重複',drive=inv.get(v['file'],{}).get('id'),style=('活潑' if (v['rangeHz'] or 0)>160 else '沉穩')+(' 清亮' if v['centroid']>2650 else ' 柔和'))
   vs[id]=v
- return vs
+ import v2addon
+ return v2addon.expand(vs)
 def score(c,v,i,w):
  f=v['f0'] or 220;r=v['rangeHz'] or 0
  a=list(map(int,re.findall('[0-9]+',str(c['age_setting'])))) or [9]
@@ -66,6 +67,9 @@ def export(s,V):
  for k,c in s['chars'].items():
   v=V.get(c['voice_id'],{});b=V.get(c['backup_voice_id'],{})
   x=dict(c,voice_name=v.get('name'),voice_path=v.get('original'),voice_drive_id=v.get('drive'),backup_path=b.get('original'),voice_source=v.get('source'),license_status='unverified',tts_authorized=False,commercial_use_authorized=False)
+  import v2addon
+  f2=v2addon.fixed().get(k)
+  if f2 and c['locked'] and c['voice_id']==f2['id']:x.update(tts_authorized=True,license_status='V2',commercial_use_authorized=k!='F03')
   chars[k]=x
   for i,a in enumerate(c['abc']):
    if a:rec.append(dict(role=k,version='ABC'[i],id=a,name=V[a]['name'],detail=score(c,V[a],i,s['weights'])))
@@ -76,10 +80,10 @@ def export(s,V):
    for suffix,p in [('.png',c['image_path']),('_voice_original'+P(v['original']).suffix,v['original']),('_voice_preview.wav',v['preview']),('_backup_voice.wav',b.get('preview'))]:
     if p and not (dest/(k+suffix)).exists():shutil.copyfile(p,dest/(k+suffix))
    for ext in ['json','txt']:dump(dest/(k+'_profile.'+ext),x)
- dump(out/'JSON/character_registry.json',dict(version='1.0',characters=chars))
+ dump(out/'JSON/character_registry.json',dict(version='2.0',characters=chars))
  for f,r in [('角色聲音配對總表',list(chars.values())),('兒童角色推薦ABC',rec),('全部聲音分析報告',list(V.values())),('待補聲音清單',[x for x in chars.values() if not x['voice_id']])]:
   with open(out/'CSV'/('ESL_'+f+'.csv'),'w',encoding='utf-8-sig',newline='') as a:
-   w=csv.DictWriter(a,fieldnames=list(r[0]) if r else ['character_id']);w.writeheader()
+   w=csv.DictWriter(a,fieldnames=list(dict.fromkeys(k for z in r for k in z)) if r else ['character_id']);w.writeheader()
    for row in r:w.writerow({k:("'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v) for k,v in row.items()})
  (out/'Reports/ESL_角色選角進度.html').write_text('<meta charset=utf-8><h1>美語角色選角進度</h1>'+''.join('<p>'+k+'　'+str(c['voice_id'] or '待選')+'</p>' for k,c in chars.items()),'utf8')
 def backup(cloud=False):

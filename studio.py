@@ -1,3 +1,4 @@
+import v2addon as fx
 from catalog import *
 import http.server as http,webbrowser,sys,base64,mimetypes,urllib.parse as url
 from bootstrap import setup
@@ -18,6 +19,8 @@ def background(action):
 def do(d):
  global job,V
  a=d['a'];s=state();k=d.get('k','B01');c=s['chars'].get(k,{});i=d.get('i',0);v=d.get('v');C=s['chars']
+ if a=='synth':return fx.synth(k,d['txt'],s)
+ if a=='unseal':return fx.unseal(d['data'])
  if a=='master':
   with connect() as conn:
    last=conn.execute('select max(n) from states').fetchone()[0]
@@ -40,6 +43,7 @@ def do(d):
      f=V.get(vid,{});ages=f.get('ages',[])
      if not ages or vid in s['exclude'] or f.get('sex')!=('男聲' if i[0] in 'BM' else '女聲') or not (max(ages)<18 if i[0] in 'BG' else min(ages)>=18):raise ValueError('年齡或性別不符')
    vid=r['voice_id']
+   if r['locked'] and vid not in V:raise ValueError('缺少正式聲音')
    if vid and vid in taken and not undo:raise ValueError('正式聲音不可重複')
    taken.add(vid);C[i].update(r)
   s['autoSnapshot']=backup
@@ -53,7 +57,7 @@ def do(d):
  if a=='state':
   with connect() as conn:h=conn.execute('select n,t,action from states order by n desc limit 100').fetchall()
   for r in C.values():r['detail']=[score(r,V[x],i,s['weights']) if x else None for i,x in enumerate(r['abc'])]
-  return dict(s,V=V,history=h)
+  return dict(s,V=V,history=h,fixed=fx.fixed())
  if a in ['sync','analyze']:
   assert job!='工作中','已有工作';job='工作中';threading.Thread(target=background,args=(a,)).start();return {}
  if a=='pause':P('pause').touch();return {}
@@ -73,6 +77,7 @@ def do(d):
   with connect() as conn:
    r=conn.execute('select data from states order by n desc limit 1 offset 1' if a=='undo' else 'select data from states where n=?',() if a=='undo' else (d['n'],)).fetchone()
   assert r,'無紀錄';s=json.loads(r[0])
+  if any(v['locked'] and v['voice_id']!=s['chars'].get(i,{}).get('voice_id') for i,v in C.items()):raise ValueError('還原前請先解鎖涉及的角色')
  elif a in ['fav','exclude']:
   assert v in V
   if v in s[a]:s[a].remove(v)
@@ -89,7 +94,9 @@ def do(d):
    assert (k[0] in 'BG')!=(V[v]['sex']=='成人'),'成人與兒童須分開'
   if a=='edit':
    for f in 'character_name age_setting notes personality'.split():c[f]=d[f]
-  elif a=='lock':c['locked']=not c['locked']
+  elif a=='lock':
+   if not c['locked'] and c['voice_id'] not in V:raise ValueError('請先確認正式聲音')
+   c['locked']=not c['locked']
   elif a=='pin':
    if i in c['pins']:c['pins'].remove(i)
    else:c['pins'].append(i)
@@ -119,7 +126,10 @@ class H(http.BaseHTTPRequestHandler):
   if path==['']:return self.send(P('00_App/frontend/index.html').read_bytes(),'text/html;charset=utf-8')
   try:
    a,k=path
-   if a=='photo':p=P(state()['chars'][k]['image_path'])
+   if a=='export' and k=='v2':
+    self.send_response(200);self.send_header('Content-Type','application/octet-stream');self.send_header('Content-Disposition','attachment; filename=ESL_Casting_Backup_V2.enc');self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(P('06_Export/ESL_Casting_Backup_V2.enc').read_bytes());return
+   if a in ('take0','take1','take2') and V[k].get('teacher'):p=P(V[k]['original']).with_name('preview_'+'ABC'[int(a[-1])]+'.mp3')
+   elif a=='photo':p=P(state()['chars'][k]['image_path'])
    elif a in ['original','preview']:p=P(V[k][a])
    else:raise ValueError
    self.send(p.read_bytes(),mimetypes.guess_type(p.name)[0] or 'audio/wav')

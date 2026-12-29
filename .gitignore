@@ -66,3 +66,4 @@ __pycache__/
 ESL_Casting_Master.*
 generation.local.json
 teachers.bin
+!/v2addon.py
